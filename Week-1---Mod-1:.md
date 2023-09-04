@@ -1,0 +1,1 @@
+This entry contains information regarding week 1/module 1. 
