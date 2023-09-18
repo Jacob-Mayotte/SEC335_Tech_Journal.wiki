@@ -8,6 +8,9 @@ This page consists of nmap commands that were introduced through the class's lab
 * `-` : 
 * `-` : 
 * `-` : 
+* `-` : 
+* `-` : 
+* `-` : 
 #### Resources: 
 
 [NMap Reference Guide](https://nmap.org/book/man.html)
