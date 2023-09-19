@@ -43,7 +43,12 @@ Forgot to add a comment to this line: `nslookup $ipaddr $dnsserver 2>&1 | grep "
 
 6. `sudo nmap -sL 10.0.5.0/24 --dns-servers 10.0.5.22 | awk '$5 ~ /sh.*ire.org/ {print $5, $6}'`
 * `10.0.5.0/24` scan this subnet/ip range
-* 
+* ` --dns-servers 10.0.5.22 ` [Source](https://nmap.org/book/host-discovery-dns.html)
+* `awk '$5 ~ /sh.*ire.org/ {print $5, $6}'`` This was extremely difficult to arrive too, see trials and tribulations! 
+
+7. ``
+
+Here I used the regex we used in class from week 2!
 #### Trials & Tribulations: 
 
 
@@ -51,4 +56,4 @@ Forgot to add a comment to this line: `nslookup $ipaddr $dnsserver 2>&1 | grep "
 #### Sources: 
 
 * https://nmap.org/book/port-scanning-options.html
-* 
+* https://nmap.org/book/host-discovery-dns.html
