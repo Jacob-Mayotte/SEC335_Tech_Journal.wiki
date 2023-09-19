@@ -11,10 +11,14 @@ This page consists of nmap commands that were introduced through the class's lab
 * `-sV` : Used to enable version detection during a scan
 * `-A` : Has Nmap do operating system detection, version detection, script tracing, and traceroute
 * `-oG` :  Instructs Nmap to generate output in "grepable" format
-* `-` : 
-* `-` : 
+* `-sT` : Used to specify the type of scan to perform, and it stands for "TCP connect scan."
+* `-sU` : Used to perform a UDP scan
+
+
 #### Resources: 
 
 [NMap Reference Guide](https://nmap.org/book/man.html)
 
 [Manual for Host Disc.](https://nmap.org/book/man-host-discovery.html)
+
+[3rd party 'cheat' sheet](https://www.stationx.net/nmap-cheat-sheet/)
