@@ -10,7 +10,7 @@ This page consists of nmap commands that were introduced through the class's lab
 * `-Pn` : Skips ping test and scan all target hosts that were provided
 * `-sV` : Used to enable version detection during a scan
 * `-A` : Has Nmap do operating system detection, version detection, script tracing, and traceroute
-* `-` : 
+* `-oG` :  Instructs Nmap to generate output in "grepable" format
 * `-` : 
 * `-` : 
 #### Resources: 
