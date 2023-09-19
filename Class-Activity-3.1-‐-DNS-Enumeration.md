@@ -1,1 +1,52 @@
-Deliver
+### Goal of assignment: 
+
+DNS can be a treasure trove of information for penetration testers.  Hostnames, naming conventions, hierarchical namespaces and of course IP resolution can focus your attack efforts.  A misconfigured DNS server can also provide a great deal of information. In lab 2.1 we used a technique to port scan using bash.  With a partner, revise your code to repeat this scan against 10.0.5.0/24, targeting the TCP port associated with DNS.  Pass a network prefix like (10.0.5) and a port (53) and scan from .1 through .254 on the network for DNS.
+
+#### Tools Used: 
+* bash scripting
+* Nmap
+* git
+
+
+#### Deliverables: 
+1. [Script](https://github.com/Jacob-Mayotte/SEC335_Tech_Journal/blob/main/Week03/homework/portscanner2.sh)
+
+2. To configure my class directory I used the following: 
+```
+mkdir   SEC335
+cd SEC335
+mkdir  -p  Week{01..15}/{class,homework}
+touch  Week{01..15}/{class,homework}/.initialfile
+```
+
+I then had to configure my ssh key which was easy following Devin's video 
+
+IMPORTANT COMMANDS FOR PUSHING TO GITHUB: 
+
+```
+git add . //  used in Git to stage (prepare) all the changes in the current working directory
+git commit -m "" // used to create a new commit with a commit message
+git push // used to push changes to github.com 
+```
+
+3. [Script used](https://github.com/Jacob-Mayotte/SEC335_Tech_Journal/blob/main/Week03/homework/dns-resolver.sh) 
+* I approached this script with the idea of commenting it out step by step. This approach REALLY helped. 
+
+Forgot to add a comment to this line: `nslookup $ipaddr $dnsserver 2>&1 | grep "name"` // uses nslookup to perform a DNS lookup on our set ip addr & dns server, 2>&1 is a redirection, it redirects the standard error stream to the standardoutput stream, shout out to sec320! 
+
+4. Straight forward screenshot adter using git commands
+
+5. `sudo nmap -Pn --open -p 53 10.0.5.0/24 -oG dns-servers2.txt`
+* For all nmap commands see my built out homemade nmap manual: [Man](https://github.com/Jacob-Mayotte/SEC335_Tech_Journal/wiki/Nmap-Manual-%E2%80%90-JM)
+* `--open` instructs Nmap to report only on hosts that have atleast on open port : [Source](https://nmap.org/book/port-scanning-options.html)
+* `10.0.5.0/24` scan this subnet/ip range
+
+6. 
+#### Trials & Tribulations: 
+
+
+
+#### Sources: 
+
+* https://nmap.org/book/port-scanning-options.html
+* 
