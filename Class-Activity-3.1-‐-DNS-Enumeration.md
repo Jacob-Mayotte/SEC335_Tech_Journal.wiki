@@ -60,15 +60,25 @@ I began with what was provided to me: `sudo nmap -s -sL 10.0.5.1-254 --dns-serve
 
 ![image](https://github.com/Jacob-Mayotte/SEC335_Tech_Journal/assets/71035380/53333b61-69f1-4c5c-bd5b-6175dd479864)
 
-I then noted what was important and tried to make changes to the command slowly incorporating what we have learne: 
+I then noted what was important and tried to make changes to the command slowly incorporating what we have learned: 
 
-`sudo nmap -sL 10.0.5.1-254 --dns-servers 10.0.5.22 | grep "t" | awk '{print $5, $6}'` This command just incoorporated the simple grep and awk commands. I was able to retrieve only addresses from this with the reverse lookup zones: 
+`sudo nmap -sL 10.0.5.1-254 --dns-servers 10.0.5.22 | grep "t" | awk '{print $5, $6}'` This command just incorporated the simple grep and awk commands. I was able to retrieve only addresses from this with the reverse lookup zones beacuse of specifying with $5, $6 what to grab: 
 
 ![image](https://github.com/Jacob-Mayotte/SEC335_Tech_Journal/assets/71035380/ff32f436-266d-4374-bb25-782ee15c5b55)
 
+I knew that I had to now only remove the IP addresses that were benign, to do this I elevated regex! 
 
+``sudo nmap -sL 10.0.5.0/24 --dns-servers 10.0.5.22 | awk '$5 ~ /sh.*ire.org/ {print $5, $6}'``
+* Specifies the network subnet to scan, then uses awk
+* THe nmap command is piped into awk, and uses regex to match, `~`, field 5, delimter at space, and if the field contains "shire.org" with something between 'h' and 'i', `/sh.*ire.org/` [Source](https://www.gnu.org/software/gawk/manual/html_node/Regexp-Usage.html)
+* `{print $5, $6}` This prints field 5 & 6
+
+I was finally receiving the expected output fortunately! There was a ton of trial and error between each of these commands, making small adjustments to achieve the output necessary. 
 
 #### Sources: 
 
 * https://nmap.org/book/port-scanning-options.html
 * https://nmap.org/book/host-discovery-dns.html
+* https://man7.org/linux/man-pages/man1/awk.1p.html
+* https://en.wikibooks.org/wiki/Regular_Expressions/POSIX_Basic_Regular_Expressions
+* https://www.gnu.org/software/gawk/manual/html_node/Regexp-Usage.html
