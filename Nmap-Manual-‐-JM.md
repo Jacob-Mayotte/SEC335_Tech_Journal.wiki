@@ -13,7 +13,8 @@ This page consists of nmap commands that were introduced through the class's lab
 * `-oG` :  Instructs Nmap to generate output in "grepable" format
 * `-sT` : Used to specify the type of scan to perform, and it stands for "TCP connect scan."
 * `-sU` : Used to perform a UDP scan
-
+* `-vC` : combination of verbose scan and script scan
+* `-c` : default script scan
 
 #### Resources: 
 
