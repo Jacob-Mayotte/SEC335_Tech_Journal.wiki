@@ -47,11 +47,16 @@ Forgot to add a comment to this line: `nslookup $ipaddr $dnsserver 2>&1 | grep "
 * `awk '$5 ~ /sh.*ire.org/ {print $5, $6}'`` This was extremely difficult to arrive too, see trials and tribulations! 
 
 7. `cat zt.txt | grep -E "([0-9]{1,3}[.]){3}[0-9]{1,3}"`
+* `grep -E "([0-9]{1,3}[.]){3}[0-9]{1,3}"` pulled from week 2
 
-Here I used the regex we used in class from week 2!
+Here I used the regex we used in class from week 2! See [Lab](https://github.com/Jacob-Mayotte/SEC335_Tech_Journal/wiki/Activity-2.1-%E2%80%90-Host-Discovery-%E2%80%90-JM)
+
 #### Trials & Tribulations: 
+This lab was eye opening for me in regard to my scripting ability. I was last year much more confident in my scripting skills, but this year I am having to test myself. I really forgot the majority of the things I learned from automation/scripting. I recall in class that I had a very hard time getting past deliverable 1. At first, I was quite embarrassed, but I finally spoke up and received help from the Professor. Having them explain line by line what the script was supposed to do and were I should start was extremely helpful. I began by editing the portscanner.sh script from last week, and was able to finally figure it out (With nudges from professor). I am glad I spoke up because it really helped me!
 
+I had an extremely difficult time with deliverable 6. There was a lot of trial and error. 
 
+I began with what was provided to me: ``
 
 #### Sources: 
 
