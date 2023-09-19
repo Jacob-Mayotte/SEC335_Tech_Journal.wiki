@@ -46,7 +46,7 @@ Forgot to add a comment to this line: `nslookup $ipaddr $dnsserver 2>&1 | grep "
 * ` --dns-servers 10.0.5.22 ` [Source](https://nmap.org/book/host-discovery-dns.html)
 * `awk '$5 ~ /sh.*ire.org/ {print $5, $6}'`` This was extremely difficult to arrive too, see trials and tribulations! 
 
-7. ``
+7. `cat zt.txt | grep -E "([0-9]{1,3}[.]){3}[0-9]{1,3}"`
 
 Here I used the regex we used in class from week 2!
 #### Trials & Tribulations: 
