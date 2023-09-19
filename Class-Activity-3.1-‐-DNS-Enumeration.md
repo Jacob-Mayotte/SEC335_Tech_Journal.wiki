@@ -56,7 +56,17 @@ This lab was eye opening for me in regard to my scripting ability. I was last ye
 
 I had an extremely difficult time with deliverable 6. There was a lot of trial and error. 
 
-I began with what was provided to me: ``
+I began with what was provided to me: `sudo nmap -s -sL 10.0.5.1-254 --dns-servers 10.0.5.22` THis provided me standard output, for example: 
+
+![image](https://github.com/Jacob-Mayotte/SEC335_Tech_Journal/assets/71035380/53333b61-69f1-4c5c-bd5b-6175dd479864)
+
+I then noted what was important and tried to make changes to the command slowly incorporating what we have learne: 
+
+`sudo nmap -sL 10.0.5.1-254 --dns-servers 10.0.5.22 | grep "t" | awk '{print $5, $6}'` This command just incoorporated the simple grep and awk commands. I was able to retrieve only addresses from this with the reverse lookup zones: 
+
+![image](https://github.com/Jacob-Mayotte/SEC335_Tech_Journal/assets/71035380/ff32f436-266d-4374-bb25-782ee15c5b55)
+
+
 
 #### Sources: 
 
