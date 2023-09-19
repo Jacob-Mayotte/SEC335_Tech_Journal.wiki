@@ -41,7 +41,9 @@ Forgot to add a comment to this line: `nslookup $ipaddr $dnsserver 2>&1 | grep "
 * `--open` instructs Nmap to report only on hosts that have atleast on open port : [Source](https://nmap.org/book/port-scanning-options.html)
 * `10.0.5.0/24` scan this subnet/ip range
 
-6. 
+6. `sudo nmap -sL 10.0.5.0/24 --dns-servers 10.0.5.22 | awk '$5 ~ /sh.*ire.org/ {print $5, $6}'`
+* `10.0.5.0/24` scan this subnet/ip range
+* 
 #### Trials & Tribulations: 
 
 
