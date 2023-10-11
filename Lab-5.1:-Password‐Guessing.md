@@ -33,9 +33,30 @@ After contructing the wordlists I used vim to edit out the unlikely/commonly use
 ***
 #### RSMangler:
 
-Source: https://www.putorius.net/brute-force-attacks-hydra-rsmangler.html#:~:text=RSMangler%20can%20reverse%2C%20permutate%2C%20double,generate%20a%20huge%20dictionary%20file.
+For the constructing variants of our new files that were generated with cewl, I used rsmangler. Fortunately the lab had a few hints: 
 
-For the constructing variants of our new files that were generated with cewl, I used rsmangler. 
+```
+password sizes will range from 9-12 characters (use min/max)
+Ideally, you should have a list under 1,500 entries
+The linux "wc" command (aka word count) can show you how many lines are in a file
+Record the command you used
+```
+
+These two: [Source](https://www.putorius.net/brute-force-attacks-hydra-rsmangler.html#:~:text=RSMangler%20can%20reverse%2C%20permutate%2C%20double,generate%20a%20huge%20dictionary%20file.) & [Source](https://github.com/digininja/RSMangler) assisted in constructing the command: 
+`resmangler --file [insert file name here.txt] -m 9 -x 12 -d -p -u -t -y`
+
+Explanation, options found with sources listed above:
+* -m sets minumum word length
+* -x sets max word length
+* -d doubles all of the words
+* -p permutates words
+* -t leets speak the word
+* -y adds years from 1990- now
+
+
+
+![image](https://github.com/Jacob-Mayotte/SEC335_Tech_Journal/assets/71035380/73a0cffc-d6fc-4f8d-b2e5-d2a608f42951)
+
 
 ***
 #### 2:
