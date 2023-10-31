@@ -83,6 +83,10 @@ Then I tried the following command: `sudo hashcat -m 1800 -a 0 -o boromir_cracke
 * `-o boromir_cracked.txt` = outfile
 * `boromir_unshadowed.txt` = infile
 
+Output file: 
+
+![image](https://github.com/Jacob-Mayotte/SEC335_Tech_Journal/assets/71035380/a91c448b-62c7-4f51-8c0e-3ce43ac0e2f6)
+
 ##### Deliverable 7: "Loot" // All cracked passwords from 5.1 & 6.1: 
 
 | User: | PW: | Service: |
