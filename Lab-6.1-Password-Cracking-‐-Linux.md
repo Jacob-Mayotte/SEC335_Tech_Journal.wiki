@@ -48,17 +48,68 @@ Useful resources I used for deliv 2 and 3:
 
 ![image](https://github.com/Jacob-Mayotte/SEC335_Tech_Journal/assets/71035380/5b8be4ac-9156-46d0-927c-ddb9b2c69b6b)
 
-Screenshot above is the unshadow tool in use. Command used is highlighted in yellow. 
+Screenshot above is the unshadow tool in use. 
 
+Unshadow CMD: `sudo unshadow etc_passwd.txt etc_shadow.txt > hashlist.txt`
+
+![image](https://github.com/Jacob-Mayotte/SEC335_Tech_Journal/assets/71035380/b3737a67-90f6-4a50-a220-64c287bdeeab)
+
+CMD to crack hashes that are now located in hashlist.txt: `john hashlist.txt --wordlist=[path/to/word/list.txt]`
+
+![image](https://github.com/Jacob-Mayotte/SEC335_Tech_Journal/assets/71035380/4cfd8a91-0b72-49fb-adde-c47ac1ccd159)
+
+Sources for cmd above: [Source](https://countuponsecurity.files.wordpress.com/2016/09/jtr-cheat-sheet.pdf) & [Source](https://www.freecodecamp.org/news/crack-passwords-using-john-the-ripper-pentesting-tutorial/)
 
 ##### Deliverable 5: 
+
+![image](https://github.com/Jacob-Mayotte/SEC335_Tech_Journal/assets/71035380/85ae8f8f-788b-4b47-a194-1e556d5e9e68)
+
+Since we have the plaintext password (from Deliv 4) this deliverable was straightforward. Just following the screenshot in the lab and replacing the greyed out area with the users plaintext PW, in my case I used BoRomir2000Z.
+
 ##### Deliverable 6: 
-##### Deliverable 7: 
-##### Deliverable 8:
+
+Starting off I created a new file named: `boromir_unshadowed.txt`. Then I added `boromir:$6$rounds=1000$UvKLGar/VWtqFGCE$DcfWOzRolV4T6GABOUOFFXfg4lpmD4mKriKX1n5sN3ugJSY3nnicjuGfbT9hgEeo.b6dpWSitnK3z3jjBQ2w//:1006:1006::/home/boromir:/bin/bash`, retrieved from the shadowed, `hashlist.txt` I wanted to run unshadow on boromir specifically since he was my target. 
+
+`unshadow boromir_unshadowed.txt > boro_shadow.txt`
+
+![image](https://github.com/Jacob-Mayotte/SEC335_Tech_Journal/assets/71035380/aadf2055-8c82-4fef-9e5f-3cd2711eb42a)
+
+![image](https://github.com/Jacob-Mayotte/SEC335_Tech_Journal/assets/71035380/b84042c6-4780-4bda-af32-9bd67d4cc66f)
+
+Then I tried the following command: `sudo hashcat -m 1800 -a 0 -o boromir_cracked.txt boromir_unshadowed.txt /usr/share/wordlists/rockyou.txt`
+
+* `-m 1800` = sets the hash type, 1800 is SHA512
+* `-a 0` = Set attack mode with `-a` // 0 is straight
+* `-o boromir_cracked.txt` = outfile
+* `boromir_unshadowed.txt` = infile
+
+##### Deliverable 7: "Loot" // All cracked passwords from 5.1 & 6.1: 
+
+| User: | PW: | Service: |
+| ----- | ------------- | -----
+| gandalf.grey| gandalfrockyou | ssh |
+| peregrin.took	| 28Peregrin | ssh |
+| bilbo.baggins | Frodo2013 | SSH  |
+| samwise.gamgee | Mallorn79 | SSH |
+|boromir |BoRomir2000Z | SSH |
+|galadriel | galadrielarwen111 | SSH |
+|samwise |RosieRosie | HTTP |
+|bilbo	|Rivendell107 | HTTP |
+|pippin	|adminPippin | HTTP |
+| frodo | 1Brandywine | http | 
+| frodo.baggins | Strider2020 | ssh |
+
+***
 
 ##### Reflection: 
+
+This lab introduced entirely new tools/topic for me. The concept of cracking passwords with hashes is very infatuating a new tool in my toobelt, but it seems to be extremely resource intensive and time consuming. While the hashcat command ran I touched up this entry. One deliverable I did struggle with was Deliv 4, the unshadow command. The  command itself was not the issue, it was rather me failing to copy and paste the entirety of the etc/passwd & /etc/shadow file contents to .txt files. Once I redid the tail -3 command on 10.0.5.21, and ensured I copy and pasted everything as needed, it ended up working. Lastly, the Python command we used in the lab was really interesting, I am curious how else can this be used. 
 
 ##### Resources:  
 * https://www.kali.org/tools/seclists/
 * https://www.cyberciti.biz/faq/understanding-etcshadow-file/
 * https://auth0.com/blog/adding-salt-to-hashing-a-better-way-to-store-passwords/
+* https://countuponsecurity.files.wordpress.com/2016/09/jtr-cheat-sheet.pdf
+* https://www.freecodecamp.org/news/crack-passwords-using-john-the-ripper-pentesting-tutorial/
+
+***
